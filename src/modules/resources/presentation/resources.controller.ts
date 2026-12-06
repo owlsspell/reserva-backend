@@ -13,7 +13,7 @@ import {
 } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { CreateResourceUseCase } from '../application/create-resource.use-case';
-import { ListResourcesUseCase, ListResourcesQuery } from '../application/list-resources.use-case';
+import { ListResourcesUseCase } from '../application/list-resources.use-case';
 import { GetResourceUseCase } from '../application/get-resource.use-case';
 import { UpdateScheduleUseCase } from '../application/update-schedule.use-case';
 import { CreateBlackoutUseCase } from '../application/create-blackout.use-case';
@@ -25,6 +25,7 @@ import { CreateResourceDto } from './dto/create-resource.dto';
 import { UpdateScheduleDto } from './dto/update-schedule.dto';
 import { CreateBlackoutDto } from './dto/create-blackout.dto';
 import { ResourceDetailsResponseDto } from './dto/resource-details-response.dto';
+import { ListResourcesQueryDto } from './dto/list-resources-query.dto';
 
 @ApiTags('resources')
 @Controller('resources')
@@ -40,7 +41,9 @@ export class ResourcesController {
 
   @Get()
   @ApiOperation({ summary: 'List resources with filters and cursor pagination' })
-  async list(@Query() query: ListResourcesQuery) {
+  @ApiResponse({ status: 200, description: 'List of resources' })
+  @ApiResponse({ status: 400, description: 'Validation failed' })
+  async list(@Query() query: ListResourcesQueryDto) {
     return this.listResources.execute(query);
   }
 

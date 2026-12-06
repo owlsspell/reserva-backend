@@ -235,10 +235,77 @@
     "/api/v1/resources": {
       "get": {
         "operationId": "ResourcesController_list",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of items to return",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "example": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "description": "Pagination cursor",
+            "schema": {
+              "example": "eyJpZCI6...",
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "description": "Filter by resource type",
+            "schema": {
+              "example": "room",
+              "type": "string"
+            }
+          },
+          {
+            "name": "city",
+            "required": false,
+            "in": "query",
+            "description": "Filter by city",
+            "schema": {
+              "example": "Kyiv",
+              "type": "string"
+            }
+          },
+          {
+            "name": "minCapacity",
+            "required": false,
+            "in": "query",
+            "description": "Minimum capacity filter",
+            "schema": {
+              "minimum": 1,
+              "example": 4,
+              "type": "number"
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Search query for name/description",
+            "schema": {
+              "example": "conference",
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "List of resources"
+          },
+          "400": {
+            "description": "Validation failed"
           }
         },
         "summary": "List resources with filters and cursor pagination",
