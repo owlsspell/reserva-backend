@@ -7,6 +7,8 @@ import { join } from 'path';
 async function generateOpenApi() {
   const app = await NestFactory.create(AppModule, { logger: false });
 
+  app.setGlobalPrefix('api/v1');
+
   const config = new DocumentBuilder()
     .setTitle('Reserva API')
     .setDescription('The Reserva booking API')
