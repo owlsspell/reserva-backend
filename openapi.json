@@ -262,10 +262,15 @@
             "name": "type",
             "required": false,
             "in": "query",
-            "description": "Filter by resource type",
+            "description": "Filter by resource type (room, desk, court)",
             "schema": {
               "example": "room",
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "room",
+                "desk",
+                "court"
+              ]
             }
           },
           {
@@ -1100,6 +1105,11 @@
           },
           "type": {
             "type": "string",
+            "enum": [
+              "room",
+              "desk",
+              "court"
+            ],
             "example": "room",
             "description": "Type of resource (room, desk, court)"
           },

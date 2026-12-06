@@ -1,4 +1,4 @@
-import { IsOptional, IsString, IsInt, Min, Max } from 'class-validator';
+import { IsOptional, IsString, IsInt, Min, Max, IsEnum } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { ListResourcesQuery } from '../../application/list-resources.use-case';
@@ -22,9 +22,13 @@ export class ListResourcesQueryDto implements ListResourcesQuery {
   @IsString()
   cursor?: string;
 
-  @ApiPropertyOptional({ example: 'room', description: 'Filter by resource type' })
+  @ApiPropertyOptional({
+    enum: ['room', 'desk', 'court'],
+    example: 'room',
+    description: 'Filter by resource type (room, desk, court)',
+  })
   @IsOptional()
-  @IsString()
+  @IsEnum(['room', 'desk', 'court'])
   type?: string;
 
   @ApiPropertyOptional({ example: 'Kyiv', description: 'Filter by city' })

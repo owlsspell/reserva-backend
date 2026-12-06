@@ -1,4 +1,4 @@
-import { IsString, IsInt, Min, IsNotEmpty } from 'class-validator';
+import { IsString, IsInt, Min, IsNotEmpty, IsEnum } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateResourceDto {
@@ -12,9 +12,12 @@ export class CreateResourceDto {
   @IsNotEmpty()
   description!: string;
 
-  @ApiProperty({ example: 'room', description: 'Type of resource (room, desk, court)' })
-  @IsString()
-  @IsNotEmpty()
+  @ApiProperty({
+    enum: ['room', 'desk', 'court'],
+    example: 'room',
+    description: 'Type of resource (room, desk, court)',
+  })
+  @IsEnum(['room', 'desk', 'court'])
   type!: string;
 
   @ApiProperty({ example: 10, description: 'Capacity' })
