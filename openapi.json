@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.0",
   "paths": {
-    "/": {
+    "/api/v1": {
       "get": {
         "operationId": "AppController_getHello",
         "parameters": [],
@@ -15,7 +15,7 @@
         ]
       }
     },
-    "/health/live": {
+    "/api/v1/health/live": {
       "get": {
         "operationId": "HealthController_live",
         "parameters": [],
@@ -30,7 +30,7 @@
         ]
       }
     },
-    "/health/ready": {
+    "/api/v1/health/ready": {
       "get": {
         "operationId": "HealthController_ready",
         "parameters": [],
@@ -45,7 +45,7 @@
         ]
       }
     },
-    "/auth/register": {
+    "/api/v1/auth/register": {
       "post": {
         "operationId": "AuthController_register",
         "parameters": [],
@@ -86,7 +86,7 @@
         ]
       }
     },
-    "/auth/login": {
+    "/api/v1/auth/login": {
       "post": {
         "operationId": "AuthController_login",
         "parameters": [],
@@ -127,7 +127,7 @@
         ]
       }
     },
-    "/auth/refresh": {
+    "/api/v1/auth/refresh": {
       "post": {
         "operationId": "AuthController_refresh",
         "parameters": [],
@@ -168,7 +168,7 @@
         ]
       }
     },
-    "/auth/logout": {
+    "/api/v1/auth/logout": {
       "post": {
         "operationId": "AuthController_logout",
         "parameters": [],
@@ -199,7 +199,7 @@
         ]
       }
     },
-    "/me": {
+    "/api/v1/me": {
       "get": {
         "operationId": "MeController_getMe",
         "parameters": [],
@@ -232,7 +232,7 @@
         ]
       }
     },
-    "/resources": {
+    "/api/v1/resources": {
       "get": {
         "operationId": "ResourcesController_list",
         "parameters": [],
@@ -281,7 +281,7 @@
         ]
       }
     },
-    "/resources/{id}": {
+    "/api/v1/resources/{id}": {
       "get": {
         "operationId": "ResourcesController_findOne",
         "parameters": [
@@ -315,7 +315,7 @@
         ]
       }
     },
-    "/resources/{id}/schedule": {
+    "/api/v1/resources/{id}/schedule": {
       "put": {
         "operationId": "ResourcesController_setSchedule",
         "parameters": [
@@ -354,7 +354,7 @@
         ]
       }
     },
-    "/resources/{id}/blackouts": {
+    "/api/v1/resources/{id}/blackouts": {
       "post": {
         "operationId": "ResourcesController_addBlackout",
         "parameters": [
@@ -393,7 +393,7 @@
         ]
       }
     },
-    "/resources/{id}/blackouts/{blackoutId}": {
+    "/api/v1/resources/{id}/blackouts/{blackoutId}": {
       "delete": {
         "operationId": "ResourcesController_deleteBlackout",
         "parameters": [
@@ -430,7 +430,7 @@
         ]
       }
     },
-    "/bookings": {
+    "/api/v1/bookings": {
       "post": {
         "operationId": "BookingsController_createHold",
         "parameters": [
@@ -552,7 +552,7 @@
         ]
       }
     },
-    "/bookings/{id}": {
+    "/api/v1/bookings/{id}": {
       "get": {
         "operationId": "BookingsController_getBooking",
         "parameters": [
@@ -587,7 +587,7 @@
         ]
       }
     },
-    "/bookings/{id}/payment-intent": {
+    "/api/v1/bookings/{id}/payment-intent": {
       "post": {
         "operationId": "BookingsController_createPaymentIntent",
         "parameters": [
@@ -637,7 +637,7 @@
         ]
       }
     },
-    "/bookings/{id}/cancel": {
+    "/api/v1/bookings/{id}/cancel": {
       "post": {
         "operationId": "BookingsController_cancelBooking",
         "parameters": [
@@ -675,7 +675,7 @@
         ]
       }
     },
-    "/webhooks/stripe": {
+    "/api/v1/webhooks/stripe": {
       "post": {
         "operationId": "WebhooksController_handleStripeWebhook",
         "parameters": [],
@@ -689,7 +689,7 @@
         ]
       }
     },
-    "/resources/{id}/availability": {
+    "/api/v1/resources/{id}/availability": {
       "get": {
         "operationId": "AvailabilityController_getAvailability",
         "parameters": [

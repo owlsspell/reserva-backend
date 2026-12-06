@@ -2,7 +2,8 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import request from 'supertest';
-import { AppModule } from './app.module';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
 import { ProblemDetailsFilter } from './common/errors/problem-details.filter';
 
 jest.mock('@nestjs/swagger', () => ({
@@ -31,7 +32,8 @@ describe('CORS Configuration (E2E/Integration)', () => {
 
   beforeAll(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
+      controllers: [AppController],
+      providers: [AppService, ConfigService],
     }).compile();
 
     app = moduleFixture.createNestApplication();

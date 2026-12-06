@@ -12,6 +12,8 @@ async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, { bufferLogs: true, rawBody: true });
   app.useLogger(app.get(Logger));
 
+  app.setGlobalPrefix('api/v1');
+
   const configService = app.get(ConfigService);
   const corsOrigins = configService.get<string>(
     'CORS_ORIGINS',
