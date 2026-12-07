@@ -5,6 +5,8 @@
 [![CI](https://github.com/owlsspell/reserva-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/owlsspell/reserva-backend/actions/workflows/ci.yml)
 [![License: UNLICENSED](https://img.shields.io/badge/license-UNLICENSED-blue.svg)](LICENSE)
 
+> **Live Deployment**: The production backend API documentation is available at [https://reserva-backend-o76d.onrender.com/docs](https://reserva-backend-o76d.onrender.com/docs).
+
 ---
 
 ## 🚀 Why This Project?
@@ -35,11 +37,11 @@ Following **Clean Architecture** principles, dependencies point strictly inward 
 
 Reserva features a comprehensive multi-layered test suite:
 
-| Test Type                   | Command                 | Description                                                                                        |
-| --------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------- |
-| **Unit Tests**              | `pnpm test`             | Pure domain logic (pricing, time ranges, state machines, policies) with zero mocks.                |
-| **Integration Tests**       | `pnpm test:integration` | Testcontainers-backed DB integration tests (expiry, pagination, webhooks).                         |
-| **Concurrency Stress Test** | `pnpm test:concurrency` | Simulates 50 parallel booking requests on a single slot -> exactly 1 winner, 0 5xx errors.         |
+| Test Type                   | Command                 | Description                                                                                |
+| --------------------------- | ----------------------- | ------------------------------------------------------------------------------------------ |
+| **Unit Tests**              | `pnpm test`             | Pure domain logic (pricing, time ranges, state machines, policies) with zero mocks.        |
+| **Integration Tests**       | `pnpm test:integration` | Testcontainers-backed DB integration tests (expiry, pagination, webhooks).                 |
+| **Concurrency Stress Test** | `pnpm test:concurrency` | Simulates 50 parallel booking requests on a single slot -> exactly 1 winner, 0 5xx errors. |
 
 ---
 
