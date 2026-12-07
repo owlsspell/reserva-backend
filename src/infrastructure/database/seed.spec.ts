@@ -21,7 +21,7 @@ describe('Seed Data & Logic', () => {
   });
 
   it('should define resources including active, archived, and midnight-crossing schedule', () => {
-    expect(SEED_RESOURCES.length).toBe(6);
+    expect(SEED_RESOURCES.length).toBe(25);
 
     const nightLounge = SEED_RESOURCES.find((r: SeedResource) => r.name === 'Kyiv Night Lounge');
     expect(nightLounge).toBeDefined();
@@ -57,8 +57,8 @@ describe('Seed Data & Logic', () => {
     await seed(mockPrisma as unknown as Parameters<typeof seed>[0]);
 
     expect(mockPrisma.user.upsert).toHaveBeenCalledTimes(3);
-    expect(mockPrisma.resource.upsert).toHaveBeenCalledTimes(6);
-    expect(mockPrisma.resourceSchedule.deleteMany).toHaveBeenCalledTimes(6);
-    expect(mockPrisma.resourceSchedule.createMany).toHaveBeenCalledTimes(5);
+    expect(mockPrisma.resource.upsert).toHaveBeenCalledTimes(25);
+    expect(mockPrisma.resourceSchedule.deleteMany).toHaveBeenCalledTimes(25);
+    expect(mockPrisma.resourceSchedule.createMany).toHaveBeenCalledTimes(24);
   });
 });
